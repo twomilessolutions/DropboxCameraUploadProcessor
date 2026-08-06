@@ -8,7 +8,7 @@ class FileProcessor:
     filename = ""
 
     # Extensions this tool will organize.
-    VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".mov", ".mp4"}
+    VALID_EXTENSIONS = {".jpg", ".jpeg", ".png", ".mov", ".mp4", ".heic", ".heif", ".avi", ".mkv", ".gif", ".webp", ".m4v", ".3gp", ".flv", ".wmv", ".mts", ".m2ts", ".ts", ".vob", ".rm", ".rmvb", ".asf", ".divx", ".xvid", ".mpg", ".mpeg"}
 
     MONTH_NAME_TO_NUM = {
         "jan": 1, "january": 1,
