@@ -17,6 +17,8 @@ class Watcher:
         self.observer = Observer()
     
     def run(self):
+        print(Fore.CYAN + "Starting Watchdog for directory: " + self.camera_uploads_directory) 
+
         event_handler = Handler()
         self.observer.schedule(event_handler, self.camera_uploads_directory, recursive=False)
         self.observer.start()

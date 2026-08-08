@@ -10,6 +10,8 @@ def main():
     camera_upload_config = CameraUploadConfig()
     camera_uploads_directory = camera_upload_config.GetDirectory()
     
+    print(Fore.CYAN + "Starting Processor for directory: " + camera_uploads_directory) 
+    
     file_processor = FileProcessor()
     file_processor.setDirectory(camera_uploads_directory)
     file_processor.processDirectory()

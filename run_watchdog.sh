@@ -6,4 +6,4 @@
 source .venv/bin/activate
 python3 CameraUploadsWatchdog.py
 
-#./run.sh
+#./run_watchdog.sh

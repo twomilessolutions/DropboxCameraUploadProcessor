@@ -6,4 +6,4 @@
 source .venv/bin/activate
 python3 CameraUploadsProcessor.py
 
-#./run.sh
+#./run_processor.sh
