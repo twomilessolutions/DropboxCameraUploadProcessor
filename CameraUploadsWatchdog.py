@@ -1,4 +1,4 @@
-from os import truncate
+import os
 import time
 import datetime
 from configparser import ConfigParser
@@ -10,11 +10,9 @@ from colorama import init, Fore #pip install colorama
 init()
 
 class Watcher:
-    camera_uploads_config = CameraUploadConfig()
-    camera_uploads_directory = camera_uploads_config.GetDirectory()
-    
     def __init__(self):
         self.observer = Observer()
+        self.camera_uploads_directory = CameraUploadConfig().GetDirectory()
     
     def run(self):
         print(Fore.CYAN + "Starting Watchdog for directory: " + self.camera_uploads_directory) 
@@ -50,7 +48,7 @@ class Handler(FileSystemEventHandler):
 
             file_processor = FileProcessor()
             file_processor.setDirectory(camera_uploads_directory)
-            truncated_filename = event.src_path.replace(camera_uploads_directory, "")
+            truncated_filename = os.path.basename(event.src_path)
             print(Fore.WHITE + "truncated filename: " + truncated_filename)
             processed = False
             while not processed:
