@@ -44,14 +44,14 @@ class Handler(FileSystemEventHandler):
             return None
 
         elif event.event_type == 'created':
-            print(Fore.BLUE + nowString + "Received created event for: " + event.src_path)
+            print(Fore.WHITE + nowString + "Received created event for: " + event.src_path)
             camera_upload_config = CameraUploadConfig()
             camera_uploads_directory = camera_upload_config.GetDirectory()
 
             file_processor = FileProcessor()
             file_processor.setDirectory(camera_uploads_directory)
             truncated_filename = event.src_path.replace(camera_uploads_directory, "")
-            print(Fore.BLUE + "truncated filename: " + truncated_filename)
+            print(Fore.WHITE + "truncated filename: " + truncated_filename)
             processed = False
             while not processed:
                 try:
