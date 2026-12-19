@@ -12,4 +12,16 @@ This set of Python scripts does the following:
 
 To use these files, I recommend creating a shortcut to them and placing the shortcut in your startup directory.
 
+## Setup
+Requirements: Python 3 and its venv module (on Linux Mint: `sudo apt install python3-venv`).
+
+Run any of the run scripts:
+* `./run.sh` runs the processor, then the watchdog.
+* `./run_processor.sh` runs the processor only.
+* `./run_watchdog.sh` runs the watchdog only.
+
+Each script cd's to its own folder and calls `setup_venv.sh`. That script creates `.venv` from `requirements.txt` when `.venv` is missing, broken, or missing packages. Do not copy or sync `.venv` between machines. Let each machine build its own.
+
+Optional settings go in `.env` (not tracked by git). See `.env.example`.
+
 © 2021-2026 [Two Miles Solutions](https://www.twomilessolutions.com), All Rights Reserved.

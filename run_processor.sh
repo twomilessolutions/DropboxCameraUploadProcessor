@@ -3,7 +3,8 @@
 #git pull
 
 #chmod +x run_processor.sh
-source .venv/bin/activate
-python3 CameraUploadsProcessor.py
+cd "$(dirname "$0")" || exit 1
+source ./setup_venv.sh
+.venv/bin/python CameraUploadsProcessor.py
 
 #./run_processor.sh

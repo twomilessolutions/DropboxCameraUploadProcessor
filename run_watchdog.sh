@@ -3,7 +3,8 @@
 #git pull
 
 #chmod +x run_watchdog.sh
-source .venv/bin/activate
-python3 CameraUploadsWatchdog.py
+cd "$(dirname "$0")" || exit 1
+source ./setup_venv.sh
+.venv/bin/python CameraUploadsWatchdog.py
 
 #./run_watchdog.sh
