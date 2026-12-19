@@ -4,24 +4,16 @@ from colorama import init, Fore
 init()
 
 def getConfigDirectory():
-    """Pick a writable folder for the config file. Prefer CONFIG_DIRECTORY from
-    the .env file next to this script, then the platform default."""
+    """Pick a folder for the config file that is local to this machine,
+    outside of Dropbox. Use the CONFIG_DIRECTORY environment variable if it
+    is set and writable, otherwise the platform default."""
     candidates = []
-    env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-    if os.path.isfile(env_path):
-        try:
-            with open(env_path, "r", encoding="utf-8") as env_file:
-                for line in env_file:
-                    line = line.strip()
-                    if not line or line.startswith("#") or "=" not in line:
-                        continue
-                    key, value = line.split("=", 1)
-                    if key.strip() == "CONFIG_DIRECTORY" and value.strip():
-                        candidates.append(value.strip())
-        except OSError:
-            pass
+    env_directory = os.environ.get("CONFIG_DIRECTORY", "").strip()
+    if env_directory:
+        candidates.append(env_directory)
     if os.name == "nt":
-        candidates.append("C:\\python_config\\")
+        app_data = os.environ.get("APPDATA", os.path.expanduser("~"))
+        candidates.append(os.path.join(app_data, "CameraUploadsProcessor"))
     else:
         candidates.append(os.path.join(os.path.expanduser("~"), ".config", "CameraUploadsProcessor"))
 

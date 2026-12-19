@@ -22,6 +22,6 @@ Run any of the run scripts:
 
 Each script cd's to its own folder and calls `setup_venv.sh`. That script creates `.venv` from `requirements.txt` when `.venv` is missing, broken, or missing packages. Do not copy or sync `.venv` between machines. Let each machine build its own.
 
-Optional settings go in `.env` (not tracked by git). See `.env.example`.
+The config file `CameraUploadsProcessor.ini` is kept on each machine outside Dropbox. By default it is in `%APPDATA%\CameraUploadsProcessor` on Windows, or `~/.config/CameraUploadsProcessor` on Linux and macOS. Set the `CONFIG_DIRECTORY` environment variable to use a different folder on a machine.
 
 © 2021-2026 [Two Miles Solutions](https://www.twomilessolutions.com), All Rights Reserved.
